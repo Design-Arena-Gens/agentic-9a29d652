@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDSDSDSDSDSDSDSSSSSD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .pattern-display {
+            font-family: 'Courier New', monospace;
+            font-size: 2rem;
+            color: #764ba2;
+            padding: 30px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            margin: 30px 0;
+            word-break: break-all;
+            animation: colorShift 3s ease-in-out infinite;
+        }
+
+        .counter {
+            font-size: 1.5rem;
+            color: #333;
+            margin-top: 20px;
+        }
+
+        .counter span {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes colorShift {
+            0%, 100% {
+                color: #764ba2;
+            }
+            50% {
+                color: #667eea;
+            }
+        }
+
+        .controls {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SDSDSDSDSDSDSDSSSSSD</h1>
+        <p class="subtitle">Pattern Generator</p>
+
+        <div class="pattern-display" id="pattern">sdsdsdsdsdsdsdsssssd</div>
+
+        <div class="counter">
+            S Count: <span id="sCount">13</span> |
+            D Count: <span id="dCount">11</span>
+        </div>
+
+        <div class="controls">
+            <button onclick="addS()">Add S</button>
+            <button onclick="addD()">Add D</button>
+            <button onclick="reverse()">Reverse</button>
+            <button onclick="reset()">Reset</button>
+        </div>
+    </div>
+
+    <script>
+        let pattern = 'sdsdsdsdsdsdsdsssssd';
+
+        function updateDisplay() {
+            document.getElementById('pattern').textContent = pattern;
+            const sCount = (pattern.match(/s/gi) || []).length;
+            const dCount = (pattern.match(/d/gi) || []).length;
+            document.getElementById('sCount').textContent = sCount;
+            document.getElementById('dCount').textContent = dCount;
+        }
+
+        function addS() {
+            pattern += 's';
+            updateDisplay();
+        }
+
+        function addD() {
+            pattern += 'd';
+            updateDisplay();
+        }
+
+        function reverse() {
+            pattern = pattern.split('').reverse().join('');
+            updateDisplay();
+        }
+
+        function reset() {
+            pattern = 'sdsdsdsdsdsdsdsssssd';
+            updateDisplay();
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
